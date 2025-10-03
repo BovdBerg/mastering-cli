@@ -1,4 +1,4 @@
-all: clean build run
+all: clean build advanced
 
 build:
 	g++ main.cpp -o myApp
@@ -6,11 +6,14 @@ build:
 run:
 	./myApp 1> output.log 2> error.log
 
-debug:
-	./run.sh
+debug: clean build
+	./runTimedDebug.sh
 
-advanced:
+advanced: clean build
 	./runAdvanced.sh
 
+zsh: clean build
+	./runAdvanced.zsh
+
 clean:
-	rm -f myApp output.log error.log debug.log
+	rm -f myApp output.log error.log debug.log critical.log
